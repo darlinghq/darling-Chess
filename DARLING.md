@@ -18,4 +18,4 @@ Darling's additions:
   on a Mac).
 - `prebuilt/books/` has the opening books (`tools/make-books.sh`, run in Darling with the built engine).
 
-The application takes the OpenGL path: it uses Metal only on an Apple GPU, which Darling's Metal does not claim.
+The application takes the Metal path when its user default for Metal is on and a Metal device exists (build define DARLING_METAL_ANY_GPU; Apple requires an Apple GPU family there). Otherwise it uses OpenGL.

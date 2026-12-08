@@ -1182,7 +1182,12 @@ uint32_t sAttributesForSides[] = {
     static dispatch_once_t onceToken;
     static BOOL sRenderingWithMetal;
     dispatch_once(&onceToken, ^{
+#ifdef DARLING_METAL_ANY_GPU
+        // Darling: the renderer only needs a Metal device, not an Apple GPU family.
+        BOOL isAppleSiliconDevice = (MBCMetalRenderer.defaultMTLDevice != nil);
+#else
         BOOL isAppleSiliconDevice = [MBCMetalRenderer.defaultMTLDevice supportsFamily:MTLGPUFamilyApple2];
+#endif
         BOOL isNativeProcess = ([self isRunningTranslatedWithRosetta] == 0);
         sRenderingWithMetal = [MBCUserDefaults isMetalRenderingEnabled] && isAppleSiliconDevice && isNativeProcess;
     });

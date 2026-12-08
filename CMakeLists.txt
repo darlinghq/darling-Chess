@@ -32,6 +32,7 @@ flex_target(MBCEngineCommands Sources/MBCEngineCommands.l ${CMAKE_CURRENT_BINARY
 # interface of that code (Chess-Swift.h, which Xcode generates) and an implementation that never joins a session.
 include_directories(${CMAKE_CURRENT_SOURCE_DIR}/darling ${CMAKE_CURRENT_SOURCE_DIR}/Sources)
 
+add_compile_definitions(DARLING_METAL_ANY_GPU=1)
 add_compile_options(
 	-nostdinc
 	-Wno-deprecated-declarations
