@@ -84,6 +84,13 @@ add_darling_executable(Chess
 	Sources/MBCUserDefaults.mm
 	darling/DarlingSharePlay.m
 )
+# Apple's Xcode project compiles these files with automatic reference counting and the rest of the application without it
+foreach (arc_source
+	MBCBoardMTLView.mm MBCBoardMTLViewAccessibility.mm MBCBoardMTLViewDraw.mm MBCBoardMTLViewMouse.mm MBCDrawStyle.m
+	MBCMeshLoader.mm MBCMetalCamera.mm MBCMetalMaterials.mm MBCMetalRenderer.mm MBCRecordingController.mm MBCRenderable.mm
+	MBCUserDefaults.mm)
+	set_source_files_properties(Sources/${arc_source} PROPERTIES COMPILE_OPTIONS -fobjc-arc)
+endforeach ()
 set_source_files_properties(${FLEX_MBCEngineCommands_OUTPUTS} PROPERTIES LANGUAGE C)
 set_source_files_properties(Sources/MBCDebug.cp PROPERTIES LANGUAGE CXX)
 
