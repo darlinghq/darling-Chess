@@ -4,6 +4,8 @@
 <dict>
 	<key>SharePlayEnabled</key>
 	<false/>
+	<key>UseMetalRenderer</key>
+	<false/>
 	<key>AppleFullScreenEnabled</key>
 	<true/>
 	<key>MBCAlternateVoice</key>

@@ -32,6 +32,7 @@ flex_target(MBCEngineCommands Sources/MBCEngineCommands.l ${CMAKE_CURRENT_BINARY
 # interface of that code (Chess-Swift.h, which Xcode generates) and an implementation that never joins a session.
 include_directories(${CMAKE_CURRENT_SOURCE_DIR}/darling ${CMAKE_CURRENT_SOURCE_DIR}/Sources)
 
+add_compile_definitions(DARLING_METAL_ANY_GPU=1)
 add_compile_options(
 	-nostdinc
 	-Wno-deprecated-declarations
@@ -83,6 +84,13 @@ add_darling_executable(Chess
 	Sources/MBCUserDefaults.mm
 	darling/DarlingSharePlay.m
 )
+# Apple's Xcode project compiles these files with automatic reference counting and the rest of the application without it
+foreach (arc_source
+	MBCBoardMTLView.mm MBCBoardMTLViewAccessibility.mm MBCBoardMTLViewDraw.mm MBCBoardMTLViewMouse.mm MBCDrawStyle.m
+	MBCMeshLoader.mm MBCMetalCamera.mm MBCMetalMaterials.mm MBCMetalRenderer.mm MBCRecordingController.mm MBCRenderable.mm
+	MBCUserDefaults.mm)
+	set_source_files_properties(Sources/${arc_source} PROPERTIES COMPILE_OPTIONS -fobjc-arc)
+endforeach ()
 set_source_files_properties(${FLEX_MBCEngineCommands_OUTPUTS} PROPERTIES LANGUAGE C)
 set_source_files_properties(Sources/MBCDebug.cp PROPERTIES LANGUAGE CXX)
 
@@ -133,6 +141,11 @@ install(FILES
 		Resources/container-migration.plist
 		Resources/background.pdf
 		Resources/irradiance.png
+		Sources/MBCShaders.metal
+		Sources/MBCShadersArrow.metal
+		Sources/MBCShadersDecal.metal
+		Sources/MBCShadersGround.metal
+		Sources/MBCShaderTypes.h
 		Resources/Icons/Chess_128x128.png
 		sjeng/sjeng.rc
 		sjeng/COPYING
