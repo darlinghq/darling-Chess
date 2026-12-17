@@ -5,7 +5,7 @@
 	<key>SharePlayEnabled</key>
 	<false/>
 	<key>UseMetalRenderer</key>
-	<false/>
+	<true/>
 	<key>AppleFullScreenEnabled</key>
 	<true/>
 	<key>MBCAlternateVoice</key>

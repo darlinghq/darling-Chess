@@ -18,8 +18,7 @@ Darling's additions:
   on a Mac).
 - `prebuilt/books/` has the opening books (`tools/make-books.sh`, run in Darling with the built engine).
 
-The application renders with Metal when `UseMetalRenderer` is on, which `Resources/Defaults.plist` leaves off until the
-renderer runs on Darling's Metal (a user's defaults can turn it on: `defaults write <bundle id> UseMetalRenderer -bool YES`); with it off, or without a Metal device, it uses OpenGL. Apple's source needs an Apple GPU family for
+The application renders with Metal when `UseMetalRenderer` is on, which `Resources/Defaults.plist` sets (a user's defaults can turn it off: `defaults write <bundle id> UseMetalRenderer -bool NO`); with it off, or without a Metal device, it uses OpenGL. Apple's source needs an Apple GPU family for
 that (build define DARLING_METAL_ANY_GPU relaxes it to any Metal device). Xcode compiles `MBCShaders.metal` into the
 `default.metallib` of the bundle; Darling has no such compiler, so the renderer compiles the source in the bundle
 (the four `MBCShaders*.metal` files and the header `MBCShaderTypes.h` they include) when it starts.
