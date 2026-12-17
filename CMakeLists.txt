@@ -134,6 +134,11 @@ install(FILES
 		Resources/container-migration.plist
 		Resources/background.pdf
 		Resources/irradiance.png
+		Sources/MBCShaders.metal
+		Sources/MBCShadersArrow.metal
+		Sources/MBCShadersDecal.metal
+		Sources/MBCShadersGround.metal
+		Sources/MBCShaderTypes.h
 		Resources/Icons/Chess_128x128.png
 		sjeng/sjeng.rc
 		sjeng/COPYING

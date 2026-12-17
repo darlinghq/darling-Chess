@@ -1,7 +1,7 @@
 # Chess for Darling
 
 This is Apple's Chess (apple-oss-distributions/Chess, tag Chess-570.1, version 3.18) with the build files that
-Darling uses. The sources under `Sources/`, `sjeng/` and the resources are Apple's, unchanged; the history of the
+Darling uses. The sources under `Sources/`, `sjeng/` and the resources are Apple's, unchanged except where `DARLING_METAL_ANY_GPU` marks Darling's Metal changes; the history of the
 upstream repository is the history of this one (branch `main` is the upstream branch, `master` has Darling's commits
 on top).
 
@@ -18,4 +18,8 @@ Darling's additions:
   on a Mac).
 - `prebuilt/books/` has the opening books (`tools/make-books.sh`, run in Darling with the built engine).
 
-The application takes the Metal path when its user default for Metal is on and a Metal device exists (build define DARLING_METAL_ANY_GPU; Apple requires an Apple GPU family there). Otherwise it uses OpenGL.
+The application renders with Metal when `UseMetalRenderer` is on, which `Resources/Defaults.plist` leaves off until the
+renderer runs on Darling's Metal (a user's defaults can turn it on: `defaults write <bundle id> UseMetalRenderer -bool YES`); with it off, or without a Metal device, it uses OpenGL. Apple's source needs an Apple GPU family for
+that (build define DARLING_METAL_ANY_GPU relaxes it to any Metal device). Xcode compiles `MBCShaders.metal` into the
+`default.metallib` of the bundle; Darling has no such compiler, so the renderer compiles the source in the bundle
+(the four `MBCShaders*.metal` files and the header `MBCShaderTypes.h` they include) when it starts.

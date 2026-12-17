@@ -354,9 +354,48 @@ const float kReflectionBlurSigma = 3.f;
     return self;
 }
 
+#ifdef DARLING_METAL_ANY_GPU
+- (id<MTLLibrary>)newLibraryFromBundledSource {
+    // Xcode compiles these files into one library; they share the header with the types the renderer passes in
+    NSBundle *bundle = [NSBundle mainBundle];
+    NSString *typesPath = [bundle pathForResource:@"MBCShaderTypes" ofType:@"h"];
+    NSString *types = typesPath ? [NSString stringWithContentsOfFile:typesPath encoding:NSUTF8StringEncoding error:nil] : nil;
+    if (types == nil) {
+        return nil;
+    }
+    NSMutableString *source = [NSMutableString stringWithString:types];
+    for (NSString *name in @[@"MBCShaders", @"MBCShadersArrow", @"MBCShadersDecal", @"MBCShadersGround"]) {
+        NSString *path = [bundle pathForResource:name ofType:@"metal"];
+        NSString *text = path ? [NSString stringWithContentsOfFile:path encoding:NSUTF8StringEncoding error:nil] : nil;
+        if (text == nil) {
+            return nil;
+        }
+        // The header is in the string once, at the top, so a file's include of it goes
+        text = [text stringByReplacingOccurrencesOfString:@"#include \"MBCShaderTypes.h\"" withString:@""];
+        [source appendString:@"\n"];
+        [source appendString:text];
+    }
+    NSError *error = nil;
+    id<MTLLibrary> library = [_device newLibraryWithSource:source options:nil error:&error];
+    if (library == nil) {
+        NSLog(@"The shaders did not compile: %@", error);
+    }
+    return library;
+}
+#endif
+
 - (void)initializeMetal {
     _commandQueue = [_device newCommandQueue];
+#ifdef DARLING_METAL_ANY_GPU
+    // Darling: the shaders are compiled from the source in the bundle (Darling has no compiler that makes the
+    // default.metallib Xcode builds); the library is the one the app would have loaded.
+    _library = [self newLibraryFromBundledSource];
+    if (_library == nil) {
+        _library = [_device newDefaultLibrary];
+    }
+#else
     _library = [_device newDefaultLibrary];
+#endif
     
     _mtkView.colorPixelFormat = MTLPixelFormatBGRA8Unorm_sRGB;
     

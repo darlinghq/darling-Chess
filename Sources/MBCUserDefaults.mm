@@ -91,7 +91,18 @@ NSString * const kMBCUseMetalRendererFF = @"UseMetalRenderer";
     static BOOL sUsingMetal;
     static dispatch_once_t onceToken;
     dispatch_once(&onceToken, ^{
+#ifdef DARLING_METAL_ANY_GPU
+        // Darling: the flag is in the bundle's Defaults.plist, as the SharePlay one is, and the user's defaults override it.
+        NSString *path = [[NSBundle mainBundle] pathForResource:@"Defaults" ofType:@"plist"];
+        NSDictionary *dict = [[NSDictionary alloc] initWithContentsOfFile:path];
+        sUsingMetal = [[dict objectForKey:kMBCUseMetalRendererFF] boolValue];
+        NSNumber *override = [[NSUserDefaults standardUserDefaults] objectForKey:kMBCUseMetalRendererFF];
+        if ([override isKindOfClass:[NSNumber class]]) {
+            sUsingMetal = [override boolValue];
+        }
+#else
         sUsingMetal = NO;
+#endif
     });
     return sUsingMetal;
 }
