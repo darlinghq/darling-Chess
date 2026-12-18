@@ -48,6 +48,7 @@
 
 #import <Cocoa/Cocoa.h>
 #import <MetalKit/MetalKit.h>
+#import <sys/time.h>
 
 @class MBCBoard;
 @class MBCBoardWin;
