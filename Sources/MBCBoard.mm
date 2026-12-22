@@ -577,7 +577,7 @@ bool MBCPieces::NoPieces(MBCPieceCode color)
 		}
 		piece			   |= kPieceMoved;
 		if (!move->fVictim && Piece(piece) == PAWN && 
-			labs(Row(fromSquare)-Row(toSquare))==2
+			labs((int)Row(fromSquare)-(int)Row(toSquare))==2
 		)
 			fCurPos.fEnPassant	= Square(Col(fromSquare), 
 										 (Row(fromSquare)+Row(toSquare))/2);
@@ -594,6 +594,7 @@ bool MBCPieces::NoPieces(MBCPieceCode color)
                       sPieceChar[Piece(move->fPiece)]], 
                      fDocument);
     
+		fCurPos.fEnPassant	= kInvalidSquare;
 	}
 	board[toSquare] = piece;
 
